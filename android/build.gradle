@@ -4,30 +4,28 @@ plugins {
 }
 
 android {
-    // 👈 requerido por AGP 8
     namespace "com.linusu.flutter_web_auth"
 
-    compileSdk 35
+    compileSdk 36
 
     defaultConfig {
-        // 21+ para compat con AGP moderno (tu app usa 28, ok)
         minSdk 21
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    // si el plugin trae código Kotlin en /kotlin
-    sourceSets {
-        main.java.srcDirs += 'src/main/kotlin'
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
-
-    // lintOptions obsoleto → usar lint {}
-    lint {
-        disable 'InvalidPackage'
+    kotlinOptions {
+        jvmTarget = '17'
     }
 }
 
+kotlin {
+    jvmToolchain(17)
+}
+
 dependencies {
-    // sube a una versión reciente
     implementation 'androidx.browser:browser:1.8.0'
-    // NO declares kotlin-stdlib; el plugin de Kotlin la añade solo
 }
